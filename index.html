@@ -45,7 +45,6 @@
   }
   @keyframes pulse { from { transform: scale(.4); opacity: .5; } to { transform: scale(1.6); opacity: 0; } }
   h1 { font-size: clamp(40px, 8vw, 56px); line-height: 1.02; letter-spacing: -.035em; margin: 22px 0 6px; font-weight: 700; }
-  h1 .alt { color: var(--faint); font-weight: 500; }
   .lede { font-size: 18px; color: var(--muted); margin: 18px 0 0; max-width: 34em; }
   .lede b { color: var(--fg); font-weight: 600; }
   .lede a { color: var(--fg); border-bottom: 1px solid var(--accent); }
@@ -73,20 +72,20 @@
   .row .title { font-weight: 600; }
   .row .meta { font-size: 12.5px; color: var(--faint); white-space: nowrap; }
   .row .desc { grid-column: 1 / -1; color: var(--muted); font-size: 14.5px; }
-  a.row .title::after { content: " ↗"; color: var(--faint); font-weight: 400; transition: color .15s; }
-  a.row:hover .title { color: var(--accent); }
-  a.row:hover .title::after { color: var(--accent); }
-  .tag {
-    display: inline-block; font-size: 11px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px;
-    border-radius: 5px; background: var(--accent); color: #fff; font-weight: 500;
-  }
+  a.row .title::after, .row a.title::after { content: " ↗"; color: var(--faint); font-weight: 400; transition: color .15s; }
+  a.row:hover .title, a.row:hover .title::after, .row a.title:hover, .row a.title:hover::after { color: var(--accent); }
 
-  /* blog */
-  #blog { scroll-margin-top: 32px; }
-  .blog-intro { color: var(--muted); font-size: 14.5px; margin: -6px 0 20px; }
-  #blog .row { grid-template-columns: minmax(0, 1fr) auto; }
+  /* blog and research */
+  #blog, #research { scroll-margin-top: 32px; }
+  .section-intro { color: var(--muted); font-size: 14.5px; margin: -6px 0 20px; }
+  .section-intro a, .desc a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .section-intro a:hover, .desc a:hover { color: var(--accent); }
+  #blog .row, #research .row { grid-template-columns: minmax(0, 1fr) auto; }
+  #research .title { text-wrap: pretty; }
+  #research .meta { color: var(--muted); }
+  #research time, #research .desc a { white-space: nowrap; }
   @media (max-width: 560px) {
-    #blog .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    #blog .row, #research .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   }
 
   /* building cards */
@@ -109,7 +108,7 @@
 
   <header>
     <span class="status mono"><span class="dot"></span>building Soku AI · San Francisco</span>
-    <h1>Jason Hu <span class="alt">胡启天</span></h1>
+    <h1>Jason Hu</h1>
     <p class="lede">
       Founder &amp; CEO of <a href="https://nex.ad/">Nexad</a>, where we build AI-native marketing products.
       Before that I was a founding engineer at <b>Martian</b>, building one of the first production LLM routers,
@@ -142,7 +141,7 @@
 
   <section id="blog" aria-labelledby="blog-heading">
     <h2 id="blog-heading" class="mono">Blog</h2>
-    <p class="blog-intro">Selected writing on hyperstructures, published on Substack.</p>
+    <p class="section-intro">Selected writing on hyperstructures, published on Substack.</p>
     <a class="row" href="https://onjas.substack.com/p/hyperstructures-in-human-history">
       <span class="title">Hyperstructures in human history</span>
       <time class="meta mono" datetime="2022-10-29">Oct 29, 2022</time>
@@ -150,20 +149,26 @@
     </a>
   </section>
 
-  <section>
-    <h2 class="mono">Research</h2>
-    <a class="row" href="https://arxiv.org/abs/2403.12031">
-      <span class="title">RouterBench: A Benchmark for Multi-LLM Routing Systems<span class="tag mono">370+ cites</span></span>
-      <span class="meta mono">2024</span>
-      <span class="desc">First author, with Kurt Keutzer (UC Berkeley) and the Martian team. The first benchmark for evaluating LLM routers.</span>
-    </a>
-    <a class="row" href="https://openreview.net/forum?id=C0rs3wM0N8">
-      <span class="title">MARS: A Benchmark for Multi-LLM Algorithmic Routing Systems</span>
-      <span class="meta mono">ICLR '24 workshop</span>
-    </a>
+  <section id="research" aria-labelledby="research-heading">
+    <h2 id="research-heading" class="mono">Research</h2>
+    <p class="section-intro">
+      <a href="https://scholar.google.com/citations?user=qqobPP4AAAAJ">Google Scholar</a> · 513 citations
+      <time datetime="2026-12-20">(Dec 2026)</time>
+    </p>
+    <div class="row">
+      <a class="title" href="https://arxiv.org/abs/2403.12031">RouterBench: A Benchmark for Multi-LLM Routing System</a>
+      <span class="meta mono">2024 · 511 citations</span>
+      <span class="desc">First author, with Kurt Keutzer and the Martian team. We compared the cost and accuracy of LLM routers using over 405,000 model responses. <a href="https://openreview.net/forum?id=C0rs3wM0N8">ICLR workshop version (MARS) ↗</a></span>
+    </div>
     <a class="row" href="https://openreview.net/forum?id=J39bW48ipI">
       <span class="title">Get It Cooperating: Enhancing Generative Agent Cooperation with Commitment Devices</span>
-      <span class="meta mono">ICML '24 workshop</span>
+      <span class="meta mono">2024 · 1 citation</span>
+      <span class="desc">Binding commitments helped AI agents cooperate in simple games. Presented at the ICML Agentic Markets Workshop.</span>
+    </a>
+    <a class="row" href="https://doi.org/10.13140/RG.2.2.26042.11208">
+      <span class="title">Characterization of Idea Relations in Text: Investigation with Topic Modelling and Structural Topic Modelling</span>
+      <span class="meta mono">2021 · 1 citation</span>
+      <span class="desc">We compared two ways to track how ideas appear together in the <em>American Economic Review</em> and <em>People’s Daily</em>.</span>
     </a>
   </section>
 
