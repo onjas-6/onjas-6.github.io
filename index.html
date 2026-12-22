@@ -4,213 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jason Hu</title>
-<meta name="description" content="Jason (Qitian) Hu — founder & CEO of Nexad, building Soku AI. Previously founding engineer at Martian; first author of RouterBench.">
+<meta name="description" content="Jason (Qitian) Hu, founder of About Intelligence. Previously built Soku AI at Nexad and was a founding engineer at Martian; first author of RouterBench.">
 <meta property="og:title" content="Jason Hu">
-<meta property="og:description" content="Founder & CEO of Nexad, building Soku AI. Previously founding engineer at Martian.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23ff6a3d' font-family='ui-monospace,monospace' font-weight='700'>jh</text></svg>">
+<meta property="og:description" content="Founder of About Intelligence. Previously Nexad, Soku AI and Martian.">
+<meta name="theme-color" content="#f6f5f0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #fafaf8; --fg: #141414; --muted: #6e6e73; --faint: #a1a1a6;
-    --line: #e7e5e0; --card: #ffffff; --accent: #ff5a2b;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0c0c0d; --fg: #ededee; --muted: #8e8e94; --faint: #5c5c62;
-            --line: #222225; --card: #141416; --accent: #ff7a50; }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  ::selection { background: var(--accent); color: #fff; }
-  main { max-width: 680px; margin: 0 auto; padding: 88px 20px 72px; }
-  a { color: inherit; text-decoration: none; }
-  .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
-
-  /* hero */
-  .status {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12.5px; color: var(--muted);
-    border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 10px;
-  }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); position: relative; }
-  .dot::after {
-    content: ""; position: absolute; inset: -4px; border-radius: 50%;
-    background: var(--accent); opacity: .35; animation: pulse 2s ease-out infinite;
-  }
-  @keyframes pulse { from { transform: scale(.4); opacity: .5; } to { transform: scale(1.6); opacity: 0; } }
-  h1 { font-size: clamp(40px, 8vw, 56px); line-height: 1.02; letter-spacing: -.035em; margin: 22px 0 6px; font-weight: 700; }
-  .lede { font-size: 18px; color: var(--muted); margin: 18px 0 0; max-width: 34em; }
-  .lede b { color: var(--fg); font-weight: 600; }
-  .lede a { color: var(--fg); border-bottom: 1px solid var(--accent); }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-  .links a {
-    font-size: 13px; padding: 7px 14px; border-radius: 8px;
-    border: 1px solid var(--line); background: var(--card);
-    transition: border-color .15s, transform .15s;
-  }
-  .links a:hover { border-color: var(--accent); transform: translateY(-1px); }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-
-  /* sections */
-  section { margin-top: 72px; }
-  h2 {
-    font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--faint); margin: 0 0 18px;
-  }
-  .affiliations { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0; padding: 0; list-style: none; font-weight: 600; }
-  .row {
-    display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline;
-    padding: 14px 0; border-top: 1px solid var(--line);
-  }
-  .row:last-child { border-bottom: 1px solid var(--line); }
-  .row .title { font-weight: 600; }
-  .row .meta { font-size: 12.5px; color: var(--faint); white-space: nowrap; }
-  .row .desc { grid-column: 1 / -1; color: var(--muted); font-size: 14.5px; }
-  a.row .title::after, .row a.title::after { content: " ↗"; color: var(--faint); font-weight: 400; transition: color .15s; }
-  a.row:hover .title, a.row:hover .title::after, .row a.title:hover, .row a.title:hover::after { color: var(--accent); }
-
-  /* blog and research */
-  #blog, #research { scroll-margin-top: 32px; }
-  .section-intro { color: var(--muted); font-size: 14.5px; margin: -6px 0 20px; }
-  .section-intro a, .desc a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  .section-intro a:hover, .desc a:hover { color: var(--accent); }
-  #blog .row, #research .row { grid-template-columns: minmax(0, 1fr) auto; }
-  #research .title { text-wrap: pretty; }
-  #research .meta { color: var(--muted); }
-  #research time, #research .desc a { white-space: nowrap; }
-  @media (max-width: 560px) {
-    #blog .row, #research .row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  }
-
-  /* building cards */
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .card {
-    border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 20px;
-    transition: border-color .15s, transform .15s;
-  }
-  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .card .k { font-size: 12px; color: var(--faint); }
-  .card .n { font-size: 20px; font-weight: 700; letter-spacing: -.02em; margin: 6px 0 4px; }
-  .card .d { font-size: 14px; color: var(--muted); }
-  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } main { padding-top: 56px; } }
-
-  footer { margin-top: 80px; font-size: 12.5px; color: var(--faint); display: flex; justify-content: space-between; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<main>
+<div class="page">
 
   <header>
-    <span class="status mono"><span class="dot"></span>building Soku AI · San Francisco</span>
-    <h1>Jason Hu</h1>
-    <p class="lede">
-      Founder &amp; CEO of <a href="https://nex.ad/">Nexad</a>, where we build AI-native marketing products.
-      Before that I was a founding engineer at <b>Martian</b>, building one of the first production LLM routers,
-      and first author of <b>RouterBench</b>. I studied statistics and economics at UChicago.
-    </p>
-    <nav class="links mono" aria-label="Links">
-      <a href="#blog">Blog</a>
-      <a href="https://www.linkedin.com/in/qitian-hu/">LinkedIn</a>
-      <a href="https://scholar.google.com/citations?user=qqobPP4AAAAJ">Google Scholar</a>
-      <a href="https://github.com/onjas-6">GitHub</a>
-      <a href="https://soku.ai/">soku.ai</a>
+    <h1 class="name">Jason Hu</h1>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="likes.html">Likes</a>
+      <button class="theme" type="button" aria-label="Switch theme">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.25a6.75 6.75 0 0 1 0 13.5z" fill="currentColor"/></svg>
+      </button>
     </nav>
   </header>
 
-  <section>
-    <h2 class="mono">Building</h2>
-    <div class="cards">
-      <a class="card" href="https://soku.ai/">
-        <div class="k mono">2025 → now</div>
-        <div class="n">Soku AI ↗</div>
-        <div class="d">An AI marketing agent that runs ads, SEO, social and competitive analysis across Google, Meta, TikTok and ChatGPT Ads.</div>
-      </a>
-      <a class="card" href="https://nex.ad/">
-        <div class="k mono">2025 → now</div>
-        <div class="n">Nexad ↗</div>
-        <div class="d">Native ads for the AI era. Came out of stealth with a $6M seed; part of a16z speedrun.</div>
-      </a>
+  <main>
+    <div class="intro">
+      <p>
+        I’m the founder of <a href="https://about-intelligence.com/">About Intelligence</a>, an applied AI research lab.
+        We study spatial intelligence in LLM agents, and build the training data, RL environments and evaluations used
+        for model post-training. I live in San Francisco.
+      </p>
+      <p>
+        Before this I started <a href="https://nex.ad/">Nexad</a>, where we built native ads for AI chatbots and then
+        Soku AI, a marketing agent. We raised a $6M seed and were part of
+        <a href="https://speedrun.a16z.com/companies/nexad">a16z speedrun</a>.
+      </p>
+      <p>
+        Earlier I was a founding engineer at Martian, building one of the first production LLM routers, and first
+        author of <a href="https://arxiv.org/abs/2403.12031">RouterBench</a>. I studied statistics and economics at the
+        University of Chicago, and spent time at TechX Academy.
+      </p>
     </div>
-  </section>
 
-  <section id="blog" aria-labelledby="blog-heading">
-    <h2 id="blog-heading" class="mono">Blog</h2>
-    <p class="section-intro">Selected writing on hyperstructures, published on Substack.</p>
-    <a class="row" href="https://onjas.substack.com/p/hyperstructures-in-human-history">
-      <span class="title">Hyperstructures in human history</span>
-      <time class="meta mono" datetime="2022-10-29">Oct 29, 2022</time>
-      <span class="desc">How are blockchain, language, and money similar.</span>
-    </a>
-  </section>
-
-  <section id="research" aria-labelledby="research-heading">
-    <h2 id="research-heading" class="mono">Research</h2>
-    <p class="section-intro">
-      <a href="https://scholar.google.com/citations?user=qqobPP4AAAAJ">Google Scholar</a> · 513 citations
-      <time datetime="2026-12-20">(Dec 2026)</time>
-    </p>
-    <div class="row">
-      <a class="title" href="https://arxiv.org/abs/2403.12031">RouterBench: A Benchmark for Multi-LLM Routing System</a>
-      <span class="meta mono">2024 · 511 citations</span>
-      <span class="desc">First author, with Kurt Keutzer and the Martian team. We compared the cost and accuracy of LLM routers using over 405,000 model responses. <a href="https://openreview.net/forum?id=C0rs3wM0N8">ICLR workshop version (MARS) ↗</a></span>
+    <div class="tail">
+      <div class="links">
+        <a href="https://www.linkedin.com/in/qitian-hu/">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=qqobPP4AAAAJ">Scholar</a>
+        <a href="https://github.com/onjas-6">GitHub</a>
+        <a href="https://onjas.substack.com/">Substack</a>
+      </div>
+      <a class="fish" href="likes.html" aria-label="Things I like"><img src="assets/fish.webp" width="840" height="348" alt=""></a>
     </div>
-    <a class="row" href="https://openreview.net/forum?id=J39bW48ipI">
-      <span class="title">Get It Cooperating: Enhancing Generative Agent Cooperation with Commitment Devices</span>
-      <span class="meta mono">2024 · 1 citation</span>
-      <span class="desc">Binding commitments helped AI agents cooperate in simple games. Presented at the ICML Agentic Markets Workshop.</span>
-    </a>
-    <a class="row" href="https://doi.org/10.13140/RG.2.2.26042.11208">
-      <span class="title">Characterization of Idea Relations in Text: Investigation with Topic Modelling and Structural Topic Modelling</span>
-      <span class="meta mono">2021 · 1 citation</span>
-      <span class="desc">We compared two ways to track how ideas appear together in the <em>American Economic Review</em> and <em>People’s Daily</em>.</span>
-    </a>
-  </section>
 
-  <section>
-    <h2 class="mono">Press &amp; talks</h2>
-    <a class="row" href="https://www.businessinsider.com/nexad-ai-chatbot-ads-pitch-deck-2025-4">
-      <span class="title">Business Insider: the deck Nexad used to raise $6M</span>
-      <span class="meta mono">Apr 2025</span>
-    </a>
-    <a class="row" href="https://speedrun.a16z.com/companies/nexad">
-      <span class="title">a16z speedrun: Nexad</span>
-      <span class="meta mono">2025</span>
-    </a>
-    <a class="row" href="https://www.youtube.com/watch?v=bJMwwHVjMMU">
-      <span class="title">Interview: ads in AI chatbots</span>
-      <span class="meta mono">YouTube</span>
-    </a>
-    <a class="row" href="https://open.spotify.com/episode/5PY6hhjjdFkYaWQmx7tCAP">
-      <span class="title">FrontLine by Carya: podcast episode</span>
-      <span class="meta mono">Spotify</span>
-    </a>
-  </section>
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <ul>
+        <li>
+          <a href="https://soku.ai/">Soku AI</a>
+          <time datetime="2025/2026">2025–26</time>
+          <span class="note">An AI marketing agent for ads, SEO, social and competitive analysis</span>
+        </li>
+        <li>
+          <a href="https://nex.ad/">Nexad</a>
+          <time datetime="2025">2025</time>
+          <span class="note">Native ads for AI chatbots</span>
+        </li>
+        <li>
+          <a href="https://github.com/onjas-6/mlx-pulse">MLX-Pulse</a>
+          <time datetime="2026">2026</time>
+          <span class="note">An inference engine for multimodal models on Apple silicon</span>
+        </li>
+        <li>
+          <a href="https://github.com/onjas-6/still-pomodoro">Still</a>
+          <time datetime="2026">2026</time>
+          <span class="note">A small, quiet focus timer for the Mac</span>
+        </li>
+        <li>
+          <a href="https://github.com/onjas-6/LLM-agent-game">LLM Agent Game</a>
+          <time datetime="2023">2023</time>
+          <span class="note">An on-chain world played by LLM agents</span>
+        </li>
+      </ul>
+    </section>
 
-  <section id="background" aria-labelledby="background-heading">
-    <h2 id="background-heading" class="mono">Previously</h2>
-    <ul class="affiliations">
-      <li>Martian</li>
-      <li>TechX Academy</li>
-    </ul>
-  </section>
+    <section id="research" aria-labelledby="research-heading">
+      <h2 id="research-heading">Research</h2>
+      <ul>
+        <li>
+          <a href="https://arxiv.org/abs/2403.12031">RouterBench: A Benchmark for <span class="nb">Multi-LLM</span> Routing System</a>
+          <time datetime="2024">2024</time>
+          <span class="note">First author, with Kurt Keutzer and the Martian team. 511 citations (Dec 2026). <a href="https://openreview.net/forum?id=C0rs3wM0N8">ICLR workshop</a></span>
+        </li>
+        <li>
+          <a href="https://openreview.net/forum?id=J39bW48ipI">Get It Cooperating: Enhancing Generative Agent Cooperation with Commitment Devices</a>
+          <time datetime="2024">2024</time>
+          <span class="note">ICML Agentic Markets Workshop</span>
+        </li>
+        <li>
+          <a href="https://doi.org/10.13140/RG.2.2.26042.11208">Characterization of Idea Relations in Text: Investigation with Topic Modelling and Structural Topic Modelling</a>
+          <time datetime="2021">2021</time>
+          <span class="note">On the <em>American Economic Review</em> and <em>People’s Daily</em></span>
+        </li>
+      </ul>
+    </section>
 
-  <section>
-    <h2 class="mono">Education</h2>
-    <div class="row">
-      <span class="title">University of Chicago</span>
-    </div>
-  </section>
+    <section id="blog" aria-labelledby="blog-heading">
+      <h2 id="blog-heading">Writing</h2>
+      <ul>
+        <li>
+          <a href="https://onjas.substack.com/p/hyperstructures-in-human-history">Hyperstructures in human history</a>
+          <time datetime="2022-10-29">2022</time>
+          <span class="note">How are blockchain, language, and money similar.</span>
+        </li>
+        <li>
+          <a href="https://zhuanlan.zhihu.com/p/36244206" lang="zh-Hans">什么是权力？</a>
+          <time datetime="2018">2018</time>
+          <span class="note">What is power? On the soulstealing scare of 1768 in Qing China. In Chinese.</span>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-  <footer class="mono">
-    <span>© 2026 Jason Hu</span>
-    <a href="#">↑ top</a>
-  </footer>
-</main>
+  <footer>Fish from Bada Shanren, <a href="https://www.clevelandart.org/art/1953.247"><em>Fish and Rocks</em></a>, 17th century. Cleveland Museum of Art.</footer>
+</div>
+
 </body>
 </html>

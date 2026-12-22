@@ -1,7 +1,16 @@
 # Jason Hu · [jasonhu6.com](https://jasonhu6.com/)
 
-Edit [index.html](index.html) and open it in a browser to preview the site.
-On macOS, run `open index.html` from the repository. No dependencies or build step are required.
+Two plain HTML pages: [index.html](index.html) is the home page and [likes.html](likes.html) is the page of things
+Jason likes. Both use [assets/site.css](assets/site.css) and [assets/theme.js](assets/theme.js).
+Edit them and run `open index.html` to preview. No dependencies or build step are required.
+
+Colors for the light and dark themes are the variables at the top of the stylesheet; change a dark value in both
+dark blocks. The page follows the system theme until a visitor uses the toggle.
+
+Each photo in [assets/photos](assets/photos/) has two files: `name.webp` (1200 × 1600, opened on click) and
+`name-s.webp` (600 × 800, shown in the grid). Strip EXIF before adding one, since phone photos carry GPS coordinates.
+The fish and both paintings, Bada Shanren's [Fish and Rocks](https://www.clevelandart.org/art/1953.247) and
+Edward Hopper's [Lighthouse Village](https://www.clevelandart.org/art/1930.851), are CC0 from the Cleveland Museum of Art.
 
 Commit and push to `main` to publish. GitHub Pages serves the repository root.
 Keep [CNAME](CNAME) set to `jasonhu6.com` and leave `.nojekyll` in place.
