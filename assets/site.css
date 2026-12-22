@@ -89,7 +89,8 @@ figcaption { margin-top: .5rem; line-height: 1.45; }
   .fish { align-self: flex-end; width: 10rem; }
   li { column-gap: 1.25rem; }
   .photos .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lists { grid-template-columns: minmax(0, 1fr); }
+  .lists { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
+  .lists h2 { margin-bottom: .4rem; }
 }
 @media (max-width: 380px) { header { gap: .5rem; } nav { gap: .7rem; font-size: .875rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
