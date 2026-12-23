@@ -1,0 +1,27 @@
+# Jason Hu
+
+> Jason Hu (also Qitian Hu; Qitian Jason Hu on papers) is the founder of About Intelligence, an applied AI research lab that studies spatial intelligence in LLM agents and builds training data, RL environments and evaluations for model post-training. Lives in San Francisco.
+
+Earlier: started Nexad (native ads for AI chatbots, then Soku AI, a marketing agent; $6M seed, a16z speedrun). Founding engineer at Martian, building one of the first production LLM routers. Studied statistics and economics at the University of Chicago.
+
+## Work
+
+- [About Intelligence](https://about-intelligence.com/): applied AI research lab
+- [Nexad](https://nex.ad/): native ads for AI chatbots
+- [Soku AI](https://soku.ai/): AI marketing agent
+- [MLX-Pulse](https://github.com/onjas-6/mlx-pulse): inference engine for multimodal models on Apple silicon
+- [Still](https://github.com/onjas-6/still-pomodoro): focus timer for the Mac
+- [LLM Agent Game](https://github.com/onjas-6/LLM-agent-game): on-chain world played by LLM agents
+
+## Research
+
+- [RouterBench: A Benchmark for Multi-LLM Routing System](https://arxiv.org/abs/2403.12031): first author, 2024
+- [Get It Cooperating: Enhancing Generative Agent Cooperation with Commitment Devices](https://openreview.net/forum?id=J39bW48ipI): ICML Agentic Markets Workshop, 2024
+
+## Profiles
+
+- [Home page](https://jasonhu6.com/)
+- [LinkedIn](https://www.linkedin.com/in/qitian-hu/)
+- [Google Scholar](https://scholar.google.com/citations?user=qqobPP4AAAAJ)
+- [GitHub](https://github.com/onjas-6)
+- [Substack](https://onjas.substack.com/)

@@ -15,6 +15,16 @@ Edward Hopper's [Lighthouse Village](https://www.clevelandart.org/art/1930.851),
 Commit and push to `main` to publish. GitHub Pages serves the repository root.
 Keep [CNAME](CNAME) set to `jasonhu6.com` and leave `.nojekyll` in place.
 
+## Search engines and AI answers
+
+Visitors do not see these. When the bio, projects or profile links change on the home page, update them too:
+
+- the JSON-LD block and `description` in the head of [index.html](index.html). Only state what the page also says.
+- [llms.txt](llms.txt), a plain summary for AI tools that look for one. Google ignores it.
+- [sitemap.xml](sitemap.xml), when a page is added or removed. [robots.txt](robots.txt) allows every crawler and points to it.
+
+Never add hidden text to the pages. Search engines treat it as spam.
+
 ## DNS and HTTPS
 
 Cloudflare proxies both hostnames and enforces HTTPS. The apex uses the
