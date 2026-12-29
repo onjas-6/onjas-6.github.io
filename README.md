@@ -1,8 +1,12 @@
 # Jason Hu · [jasonhu6.com](https://jasonhu6.com/)
 
-Two plain HTML pages: [index.html](index.html) is the home page and [likes.html](likes.html) is the page of things
-Jason likes. Both use [assets/site.css](assets/site.css) and [assets/theme.js](assets/theme.js).
+The [home page](index.html), [Likes](likes.html) and [China AI thread](china-ai-labs.html)
+use plain HTML, [assets/site.css](assets/site.css) and [assets/theme.js](assets/theme.js).
 Edit them and run `open index.html` to preview. No dependencies or build step are required.
+
+The [Writing](index.html#writing) list groups essays first, then threads. Label each entry by format.
+For a thread, link the title to a local copy and keep an explicit link to the original on X.
+Preserve the published text and link each post number to its own permalink.
 
 Colors for the light and dark themes are the variables at the top of the stylesheet; change a dark value in both
 dark blocks. The page follows the system theme until a visitor uses the toggle.
