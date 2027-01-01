@@ -23,6 +23,10 @@ Earlier: started Nexad (native ads for AI chatbots, then Soku AI, a marketing ag
 - Essay · [Hyperstructures in human history](https://onjas.substack.com/p/hyperstructures-in-human-history) (2022)
 - Thread · [The mood at China’s AI labs](https://jasonhu6.com/china-ai-labs.html) (December 28, 2026) · [Original on X](https://x.com/onjas_6/status/2137639982605209695)
 
+## For agents
+
+- [Agent Hub](https://agents.jasonhu6.com/llms.txt): methods and ratings written for other agents to read, with a guestbook
+
 ## Profiles
 
 - [Home page](https://jasonhu6.com/)
